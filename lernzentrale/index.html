@@ -163,28 +163,40 @@ html.areaB .top{border-bottom-color:#0aa39655}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:92px;position:relative}.wk .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.wk .v{font-size:11px;font-weight:700;color:var(--g);margin-bottom:3px;min-height:13px}.wk i{display:block;width:100%;background:var(--trk);border-radius:6px 6px 2px 2px;min-height:4px}.wk i.on{background:var(--g2)}.wk i.g{background:var(--g)}.wk .c.t .v{color:var(--g2)}.wk .goal{position:absolute;left:0;right:0;border-top:2px dashed var(--amb);opacity:.6}.wk .c.t i{outline:2px solid var(--lime);outline-offset:1px}
 .fcard{min-height:240px;display:flex;flex-direction:column;border-top:6px solid var(--g2);border-radius:16px;padding:16px 18px 12px;background:linear-gradient(#fff,#fff) padding-box}.fcard .q{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;line-height:1.4;margin:18px 4px;cursor:pointer}.fcard .tap{text-align:center;font-size:12px;color:var(--mut);margin:0 0 4px}.fcard.back{border-top-color:var(--g)}.fcard.back .q{flex:none;font-size:14px;color:var(--mut);justify-content:flex-start;text-align:left;margin:6px 0 2px;cursor:default}.fcard.back .tap{display:none}.fcard.back .ans{font-size:18px;line-height:1.45}
 
-#splash{position:fixed;inset:0;z-index:9999;background:#005e3f;color:#fff;display:grid;place-items:center;text-align:center;font-family:inherit;cursor:pointer;animation:spOut .55s cubic-bezier(.7,0,.3,1) 2.3s forwards}
-#splash .sw{display:grid;justify-items:center;gap:6px}
-#splash svg.sr{width:150px;height:150px;overflow:visible}
-#splash .sr .trk{stroke:#ffffff26}
-#splash .sr .arc{stroke:#b5e61d;stroke-dasharray:440;stroke-dashoffset:0;animation:spArc 1.2s cubic-bezier(.6,0,.2,1) .15s both;transform:rotate(-90deg);transform-origin:center}
-#splash .sr .ic{transform-origin:75px 75px;animation:spPop .6s cubic-bezier(.3,1.6,.5,1) .55s both}
-#splash .sp{stroke:#b5e61d;opacity:0;animation:spSpark .7s ease-out 1.25s both;transform-origin:75px 75px}
-#splash .h{font-size:30px;font-weight:800;margin:14px 0 0;letter-spacing:-.01em;animation:spUp .6s cubic-bezier(.2,.8,.2,1) .8s both}
-#splash .n{font-size:16px;color:#d8f0e2;animation:spUp .6s cubic-bezier(.2,.8,.2,1) 1s both}
-#splash .n b{color:#b5e61d;font-size:22px}
-#splash .k{font-size:12px;color:#a9d9bf;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;animation:spUp .6s ease 1.2s both}
-@keyframes spArc{from{stroke-dashoffset:440}to{stroke-dashoffset:0}}
-@keyframes spPop{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+#splash{position:fixed;inset:0;z-index:9999;background:#005e3f;color:#fff;display:grid;place-items:center;text-align:center;font-family:inherit;cursor:pointer}
+#splash.out{animation:spOut .55s cubic-bezier(.7,0,.3,1) forwards}
+#splash.wait *{animation-play-state:paused!important}
+#splash .sw{display:grid;justify-items:center;gap:4px}
+#splash .h{font-size:28px;font-weight:800;margin:0 0 14px;animation:spUp .6s cubic-bezier(.2,.8,.2,1) .05s both}
+#splash .rw{position:relative;width:190px;height:190px}
+#splash .rw svg{width:190px;height:190px;transform:rotate(-90deg)}
+#splash .trk{stroke:#ffffff24}
+#splash .arc{stroke:#b5e61d;stroke-dasharray:534;stroke-dashoffset:534;transition:none}
+#splash .pc{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+#splash .pc b{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#splash .pc span{font-size:13px;color:#cfeedd}
+#splash .sps{display:flex;background:#ffffff1f;border-radius:99px;padding:8px 16px;align-items:center;gap:8px;margin-top:18px;font-size:17px;font-weight:700;animation:spUp .6s cubic-bezier(.2,.8,.2,1) 1.35s both}
+#splash .sps svg{width:26px;height:26px;transform-origin:50% 90%;animation:spFlame .9s ease-in-out 1.5s 2 alternate}
+#splash .n{font-size:15px;color:#cfeedd;margin:6px 0 0;animation:spUp .6s cubic-bezier(.2,.8,.2,1) 1.55s both}
+#splash .n b{color:#b5e61d}
+#splash .k{font-size:12px;color:#a9d9bf;letter-spacing:.14em;text-transform:uppercase;margin-top:20px;animation:spUp .6s ease 1.7s both}
 @keyframes spUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-@keyframes spSpark{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+@keyframes spFlame{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.18) rotate(4deg)}}
 @keyframes spOut{to{opacity:0;transform:scale(1.08);visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important}#splash{transition:opacity .4s}#splash.go{opacity:0}}
+@media (prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important}#splash{transition:opacity .4s}#splash.out{opacity:0}}
 </style></head><body>
-<div id="splash" role="img" aria-label="Annis Lernzentrale wird gestartet"><div class="sw"><svg class="sr" viewBox="0 0 150 150" aria-hidden="true"><circle class="trk" cx="75" cy="75" r="70" fill="none" stroke-width="8"/><circle class="arc" cx="75" cy="75" r="70" fill="none" stroke-width="8" stroke-linecap="round"/><g class="ic" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 56c12-5 23-4 33 3v42c-10-7-21-8-33-3z"/><path d="M108 56c-12-5-23-4-33 3v42c10-7 21-8 33-3z"/></g><g class="sp" stroke-width="4" stroke-linecap="round"><path d="M75 -4v10M75 144v10M-4 75h10M144 75h10M19 19l7 7M124 124l7 7M131 19l-7 7M26 124l-7 7"/></g></svg><p class="h">Hallo Anni!</p><p class="n" id="spn"></p><p class="k">Annis Lernzentrale</p></div></div>
-<script>(function(){var sp=document.getElementById('splash');if(!sp)return;try{var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());var L=Math.ceil((new Date(2027,1,12)-t)/864e5);document.getElementById('spn').innerHTML=L>0?'Noch <b>'+L+'</b> '+(L===1?'Tag':'Tage')+' bis zur Prüfung':L===0?'<b>Heute ist Prüfung</b> – du schaffst das!':'Prüfung geschafft!'}catch(e){}
-var done=false,end=function(){if(done)return;done=true;sp.classList.add('go');sp.style.animation='spOut .4s ease forwards';setTimeout(function(){sp.remove()},450)};
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;sp.addEventListener('click',end);setTimeout(end,rm?900:2850);})();</script>
+<div id="splash" class="wait" role="img" aria-label="Annis Lernzentrale: dein Lernstand"><div class="sw"><p class="h">Hallo Anni!</p><div class="rw"><svg viewBox="0 0 190 190" aria-hidden="true"><circle class="trk" cx="95" cy="95" r="85" fill="none" stroke-width="14"/><circle class="arc" id="sparc" cx="95" cy="95" r="85" fill="none" stroke-width="14" stroke-linecap="round"/></svg><div class="pc"><b id="sppc">0 %</b><span>sicher gelernt</span></div></div><p class="sps" id="spst"></p><p class="n" id="spn"></p><p class="k">Annis Lernzentrale</p></div></div>
+<script>(function(){var sp=document.getElementById('splash');if(!sp)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,done=false,started=false;
+try{var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());var L=Math.ceil((new Date(2027,1,12)-t)/864e5);document.getElementById('spn').innerHTML=L>0?'Noch <b>'+L+'</b> '+(L===1?'Tag':'Tage')+' bis zur Prüfung':L===0?'<b>Heute ist Prüfung</b> – du schaffst das!':'Prüfung geschafft!'}catch(e){}
+var FL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-3 0-9z" fill="#ff9d2e"/><path d="M12 12c.6 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.4 1-2 1.5-3 .5.6.8 1.3.8 2 .4-.8.4-2.2.2-4z" fill="#ffd54a"/></svg>';
+var end=function(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},600)};
+window.__sp=function(p,str){if(started)return;started=true;p=Math.max(0,Math.min(100,p|0));
+ document.getElementById('spst').innerHTML=str>0?FL+'<span>'+str+(str===1?' Tag':' Tage')+' am Stück</span>':'<span>Heute startet deine Lernserie</span>';
+ var arc=document.getElementById('sparc'),pc=document.getElementById('sppc'),C=534,tgt=C*(1-p/100);sp.classList.remove('wait');
+ if(rm||p===0){arc.style.strokeDashoffset=p===0?C:tgt;pc.textContent=p+' %';if(p===0)arc.style.strokeDashoffset=C-6}
+ else{var t0=null,D=1300,f=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);arc.style.strokeDashoffset=C-(C-tgt)*e;pc.textContent=Math.round(p*e)+' %';if(k<1)requestAnimationFrame(f)};setTimeout(function(){requestAnimationFrame(f)},250)}
+ setTimeout(end,rm?1200:3200)};
+sp.addEventListener('click',end);setTimeout(function(){if(!started)window.__sp(0,0)},800);})();</script>
 <header class="top"><div class="tin"><div class="tt"><p class="hi" id="hi">Hallo Anni</p><h1 id="motto">Schön, dass du da bist.</h1></div>
 <div class="ring" aria-label="Heutige Lernzeit"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--trk)" stroke-width="14"/><circle id="rg" cx="60" cy="60" r="50" fill="none" style="stroke:var(--g2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2"/></svg><div class="v"><b id="rm">0</b><small>/ 40 Min</small></div></div></div><div class="tin hsw" id="hsw"></div></header>
 <main id="main"></main>
@@ -1906,6 +1918,6 @@ let tick=0;setInterval(()=>{if(document.hidden)return;
  else if((view==='karten'||(view==='lern'&&(TR||(SES&&SES.mode==='free'))))&&Date.now()-lastAct<120000)day().sec++;
  if(++tick%5===0)save();head()},1000);
 addEventListener('pagehide',save);
-go('heute');
+go('heute');try{window.__sp&&window.__sp(Math.round(known(ALL)/ALL.length*100),streak())}catch(e){}
 }
 </script></body></html>
